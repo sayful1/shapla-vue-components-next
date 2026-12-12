@@ -21,7 +21,7 @@
   </doc-tab>
 </template>
 
-<script>
+<script lang="ts">
 import { ShaplaRadio } from "../../src";
 import DocTab from "../components/DocTab.vue";
 import { computed } from "vue";

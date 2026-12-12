@@ -56,7 +56,7 @@ export default {
   </section>
 </template>
 
-<script>
+<script lang="ts">
 import CodeHighlight from "../components/CodeHighlight.vue";
 
 export default {

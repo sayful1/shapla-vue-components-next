@@ -40,7 +40,7 @@
   </doc-tab>
 </template>
 
-<script>
+<script lang="ts">
 import { ShaplaProgress } from "../../src";
 import { computed } from "vue";
 import DocTab from "../components/DocTab.vue";

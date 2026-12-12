@@ -74,7 +74,7 @@
   </doc-tab>
 </template>
 
-<script>
+<script lang="ts">
 import { computed } from "vue";
 import { ShaplaImage } from "../../src";
 import DocTab from "../components/DocTab.vue";

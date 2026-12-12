@@ -39,7 +39,7 @@
   </doc-tab>
 </template>
 
-<script>
+<script lang="ts">
 import { Notify, ShaplaModal, ShaplaNotificationContainer } from "../../src";
 import { computed } from "vue";
 import DocTab from "../components/DocTab.vue";

@@ -29,7 +29,7 @@
   </doc-tab>
 </template>
 
-<script>
+<script lang="ts">
 import { ShaplaCheckbox, ShaplaDropdown } from "../../src";
 import { computed, ref } from "vue";
 import DocTab from "../components/DocTab.vue";

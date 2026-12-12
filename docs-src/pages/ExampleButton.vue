@@ -196,7 +196,7 @@
   </doc-tab>
 </template>
 
-<script>
+<script lang="ts">
 import { ShaplaButton } from "../../src/index.ts";
 import DocTab from "../components/DocTab.vue";
 import CodeBlock from "../components/CodeBlock.vue";

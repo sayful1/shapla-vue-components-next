@@ -25,7 +25,7 @@
   </shapla-tabs>
 </template>
 
-<script>
+<script lang="ts">
 import SectionHero from "./SectionHero.vue";
 import SectionProps from "./SectionProps.vue";
 import SectionUsage from "./SectionUsage.vue";

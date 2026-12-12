@@ -148,7 +148,7 @@
   </doc-tab>
 </template>
 
-<script>
+<script lang="ts">
 import {
   ShaplaModal,
   ShaplaModalBox,

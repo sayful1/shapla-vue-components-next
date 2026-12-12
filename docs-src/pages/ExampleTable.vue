@@ -68,7 +68,7 @@
   </doc-tab>
 </template>
 
-<script>
+<script lang="ts">
 import {
   ShaplaTable,
   ShaplaTablePagination as Pagination,

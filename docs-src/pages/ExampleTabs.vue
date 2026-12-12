@@ -53,7 +53,7 @@
   </doc-tab>
 </template>
 
-<script>
+<script lang="ts">
 import { ShaplaTabs, ShaplaTab } from "../../src";
 import DocTab from "../components/DocTab.vue";
 import SectionProps from "../components/SectionProps.vue";

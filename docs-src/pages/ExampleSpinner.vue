@@ -24,7 +24,7 @@
   </doc-tab>
 </template>
 
-<script>
+<script lang="ts">
 import { ShaplaSpinner, Spinner } from "../../src";
 import { computed, ref, watch } from "vue";
 import DocTab from "../components/DocTab.vue";

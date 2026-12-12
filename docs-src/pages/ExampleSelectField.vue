@@ -79,7 +79,7 @@
   </doc-tab>
 </template>
 
-<script>
+<script lang="ts">
 import { ShaplaSelect } from "../../src";
 import { countriesList, studentsList } from "./testData";
 import DocTab from "../components/DocTab.vue";

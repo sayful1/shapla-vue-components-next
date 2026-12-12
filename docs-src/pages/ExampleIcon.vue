@@ -33,7 +33,7 @@ as a reliable square container that will prevent the page to <strong>jump</stron
   </doc-tab>
 </template>
 
-<script>
+<script lang="ts">
 import { computed } from "vue";
 import { ShaplaIcon } from "../../src";
 import DocTab from "../components/DocTab.vue";

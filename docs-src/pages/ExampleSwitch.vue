@@ -44,7 +44,7 @@
   </doc-tab>
 </template>
 
-<script>
+<script lang="ts">
 import { ShaplaSwitch } from "../../src";
 import DocTab from "../components/DocTab.vue";
 import { computed } from "vue";

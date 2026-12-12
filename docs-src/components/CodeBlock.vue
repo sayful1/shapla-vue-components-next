@@ -12,7 +12,7 @@
   </shapla-columns>
 </template>
 
-<script>
+<script lang="ts">
 import CodeHighlight from "./CodeHighlight.vue";
 import { ShaplaColumns, ShaplaColumn } from "../../src/index.ts";
 

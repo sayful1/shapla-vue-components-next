@@ -124,7 +124,7 @@
   </doc-tab>
 </template>
 
-<script>
+<script lang="ts">
 import { computed } from "vue";
 import { ShaplaDropdown } from "../../src";
 import DocTab from "../components/DocTab.vue";

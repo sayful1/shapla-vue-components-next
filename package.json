@@ -39,7 +39,7 @@
   ],
   "scripts": {
     "install": "npm install --ignore-scripts esbuild",
-    "install:docs": "npm i --no-save vue@3 vue-router@4 highlight.js",
+    "install:docs": "npm i --no-save --package-lock=false vue@3 vue-router@4 highlight.js",
     "dev": "vite",
     "build": "vite build && npm run build:dts",
     "build:dts": "vue-tsc --declaration --emitDeclarationOnly --declarationDir dist",

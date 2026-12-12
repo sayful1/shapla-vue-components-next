@@ -28,6 +28,7 @@ import ExampleTabs from "./pages/ExampleTabs.vue";
 import ExampleToggles from "./pages/ExampleToggles.vue";
 import ExampleSlider from "./pages/ExampleSlider.vue";
 import ExampleStepper from "./pages/ExampleStepper.vue";
+import ExamplePagination from "./pages/ExamplePagination.vue";
 
 const routes = [
   { path: "/", name: "Home", component: HomePage },
@@ -75,6 +76,7 @@ const routes = [
   { path: "/tabs", name: "Tabs", component: ExampleTabs },
   { path: "/toggles", name: "Toggles", component: ExampleToggles },
   { path: "/stepper", name: "Stepper", component: ExampleStepper },
+  { path: "/pagination", name: "Pagination", component: ExamplePagination },
 ];
 
 const router = createRouter({

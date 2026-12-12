@@ -61,7 +61,7 @@
   </doc-tab>
 </template>
 
-<script>
+<script lang="ts">
 import { computed } from "vue";
 import { ShaplaToggle, ShaplaToggles } from "../../src";
 import DocTab from "../components/DocTab.vue";

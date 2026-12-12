@@ -8,7 +8,7 @@
   </section>
 </template>
 
-<script>
+<script lang="ts">
 import { ShaplaTable } from "../../src/index.ts";
 
 export default {

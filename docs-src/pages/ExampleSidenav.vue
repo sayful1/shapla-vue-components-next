@@ -96,7 +96,7 @@
   </doc-tab>
 </template>
 
-<script>
+<script lang="ts">
 import { ShaplaSidenav } from "../../src";
 import DocTab from "../components/DocTab.vue";
 import { computed } from "vue";
