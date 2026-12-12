@@ -45,6 +45,11 @@ export default {
 </shapla-toggles>
 ```
 
+Toggle options set on `ShaplaToggle` override the corresponding options on
+`ShaplaToggles`, including explicit `false` values. Without a group, toggle
+options use the defaults shown below. The `selected` prop sets the initial open
+state; subsequent open/closed state is managed by the toggle.
+
 ### Props for `ShaplaToggles`
 
 | Property       | Type    | Required | Default | Description                                                                                        |
@@ -58,6 +63,10 @@ export default {
 
 | Property   | Type    | Required | Default | Description                              |
 | ---------- | ------- | -------- | ------- | ---------------------------------------- |
-| `name`     | String  | **yes**  | `true`  | Toggle title.                            |
-| `subtext`  | String  | **yes**  | `true`  | Toggle subtitle.                         |
-| `selected` | Boolean | **no**   | `false` | Set true if you to keep open by default. |
+| `name`          | String  | **yes** | —       | Toggle title.                             |
+| `subtext`       | String  | no      | `null`  | Toggle subtitle.                          |
+| `selected`      | Boolean | no      | `false` | Set the initial open state.               |
+| `iconPosition`  | String  | no      | inherited (`left`) | Override the group's icon position. |
+| `boxedMode`     | Boolean | no      | inherited (`true`) | Override the group's boxed mode.     |
+| `showDivider`   | Boolean | no      | inherited (`true`) | Override the group's divider setting. |
+| `titleColor`    | String  | no      | inherited (`default`) | Override the group's title color. |

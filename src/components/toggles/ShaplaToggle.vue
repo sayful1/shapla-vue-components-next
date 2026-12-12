@@ -1,25 +1,29 @@
 <template>
   <div class="shapla-toggle-panel" :class="panelClass">
-    <div
+    <button
+      :id="headingId"
       class="shapla-toggle-panel__heading"
       :class="headingClasses"
+      type="button"
+      :aria-expanded="state.isSelected"
+      :aria-controls="panelBodyId"
       @click.prevent="toggleActive"
     >
-      <div class="shapla-toggle-panel__title">
-        <h4 class="shapla-toggle-panel__title-text">
+      <span class="shapla-toggle-panel__title">
+        <span class="shapla-toggle-panel__title-text">
           <slot name="title">
             {{ name }}
           </slot>
-        </h4>
-        <div
+        </span>
+        <span
           v-if="subtext"
           class="shapla-toggle-panel__title-subtext"
           v-html="subtext"
-        />
-      </div>
-      <div
+        ></span>
+      </span>
+      <span
         class="shapla-toggle-panel__icon"
-        :class="`is-icon-${state.toggleIconPosition}`"
+        :class="`is-icon-${toggleIconPosition}`"
       >
         <template v-if="state.isSelected">
           <slot name="icon-close">
@@ -31,9 +35,15 @@
             <ToggleIcon icon="plus" />
           </slot>
         </template>
-      </div>
-    </div>
-    <div class="shapla-toggle-panel__body" :class="panelBodyClass">
+      </span>
+    </button>
+    <div
+      :id="panelBodyId"
+      class="shapla-toggle-panel__body"
+      :class="panelBodyClass"
+      role="region"
+      :aria-labelledby="headingId"
+    >
       <div class="shapla-toggle-panel__content">
         <slot :active="state.isSelected" />
       </div>
@@ -43,19 +53,19 @@
 
 <script lang="ts" setup>
 import ToggleIcon from "./toggleIcon.vue";
-import { createUUID, ToggleEvent, TogglesPropsInterface } from "./Helper";
+import type { ToggleGroupContext } from "./Helper";
+import createUUID from "./Helper";
 import {
   computed,
   defineProps,
   inject,
-  onMounted,
+  onBeforeUnmount,
   PropType,
   reactive,
-  ref,
 } from "vue";
 
 const props = defineProps({
-  name: { type: String, default: null, required: true },
+  name: { type: String, required: true },
   subtext: { type: String, default: null, required: false },
   selected: { type: Boolean, default: false },
   iconPosition: {
@@ -74,33 +84,47 @@ const props = defineProps({
 });
 
 const state = reactive({
-  isSelected: false,
-  isOverflowVisible: false,
-  toggleIconPosition: "left",
-  toggleShowDivider: true,
-  toggleBoxedMode: true,
-  toggleTitleColor: "default",
+  isSelected: props.selected,
+  isOverflowVisible: props.selected,
 });
 
-const parentId = ref<string>("");
 const toggleId = createUUID();
-const toggles = inject<TogglesPropsInterface>("ShaplaTogglesProvider");
+const headingId = `${toggleId}-heading`;
+const panelBodyId = `${toggleId}-body`;
+const toggles = inject<ToggleGroupContext | undefined>(
+  "ShaplaTogglesProvider",
+  undefined,
+);
+
+const toggleIconPosition = computed(
+  () => props.iconPosition ?? toggles?.options.iconPosition ?? "left",
+);
+const toggleShowDivider = computed(
+  () => props.showDivider ?? toggles?.options.showDivider ?? true,
+);
+const toggleBoxedMode = computed(
+  () => props.boxedMode ?? toggles?.options.boxedMode ?? true,
+);
+const toggleTitleColor = computed(
+  () => props.titleColor ?? toggles?.options.titleColor ?? "default",
+);
 
 const panelClass = computed(() => {
   const classes = ["shapla-toggle-panel--default"];
-  if (!state.toggleShowDivider && !state.toggleBoxedMode)
+  if (!toggleShowDivider.value && !toggleBoxedMode.value)
     classes.push("shapla-toggle-panel--no-divider");
-  if (state.toggleBoxedMode) classes.push("shapla-toggle-panel--boxed-mode");
+  if (toggleBoxedMode.value) classes.push("shapla-toggle-panel--boxed-mode");
+  if (state.isSelected) classes.push("is-selected");
 
   return classes;
 });
 
 const headingClasses = computed(() => {
   const classes = [];
-  if (state.toggleIconPosition !== "left")
-    classes.push(`has-icon-${state.toggleIconPosition}`);
-  if (state.toggleTitleColor !== "default")
-    classes.push(`is-color-${state.toggleTitleColor}`);
+  if (toggleIconPosition.value !== "left")
+    classes.push(`has-icon-${toggleIconPosition.value}`);
+  if (toggleTitleColor.value !== "default")
+    classes.push(`is-color-${toggleTitleColor.value}`);
   return classes;
 });
 const panelBodyClass = computed(() => {
@@ -111,49 +135,36 @@ const panelBodyClass = computed(() => {
 });
 
 const toggleActive = () => {
-  ToggleEvent.dispatch("change:ShaplaToggle", {
-    parent: parentId.value,
-    item: toggleId,
-  });
+  if (!state.isSelected) toggles?.toggle(toggleId);
   state.isSelected = !state.isSelected;
-  state.isOverflowVisible = !state.isOverflowVisible;
+  state.isOverflowVisible = state.isSelected;
 };
 
-onMounted(() => {
-  if (toggles) {
-    parentId.value = toggles.uuid;
-    state.toggleIconPosition = (toggles.iconPosition ||
-      props.iconPosition) as string;
-    state.toggleBoxedMode = (toggles.boxedMode || props.boxedMode) as boolean;
-    state.toggleShowDivider = (toggles.showDivider ||
-      props.showDivider) as boolean;
-    state.toggleTitleColor = (toggles.titleColor || props.titleColor) as string;
-  }
-
-  state.isSelected = props.selected;
-  if (props.selected) {
-    state.isOverflowVisible = props.selected;
-  }
-
-  ToggleEvent.on(
-    "change:ShaplaToggle",
-    (element: { parent: string; item: string }) => {
-      if (
-        toggleId !== element.item &&
-        element.parent === parentId.value &&
-        state.isSelected &&
-        toggles?.accordion
-      ) {
-        state.isSelected = false;
-        state.isOverflowVisible = false;
-      }
-    }
-  );
+const unregister = toggles?.register(toggleId, () => {
+  state.isSelected = false;
+  state.isOverflowVisible = false;
 });
+
+onBeforeUnmount(() => unregister?.());
 </script>
 
 <style lang="scss">
 @use "shapla-css/src/index.scss" as shapla;
 
 @include shapla.toggles;
+
+.shapla-toggle-panel__heading {
+  appearance: none;
+  background: none;
+  border: 0;
+  cursor: pointer;
+  font-family: inherit;
+  text-align: left;
+  width: 100%;
+
+  &:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: -2px;
+  }
+}
 </style>

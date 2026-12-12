@@ -42,3 +42,4 @@ export { default as ShaplaToggle } from "./components/toggles/ShaplaToggle.vue";
 export { default as ShaplaFileUploader } from "./components/file-uploader/ShaplaFileUploader.vue";
 export { default as ShaplaMediaModal } from "./components/file-uploader/experimental/MediaModal.vue";
 export { default as ShaplaFeaturedImage } from "./components/file-uploader/experimental/FeaturedImage.vue";
+export { default as ShaplaInfiniteScroll } from "./components/pagination/ShaplaInfiniteScroll.vue";

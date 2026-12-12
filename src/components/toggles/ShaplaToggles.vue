@@ -5,8 +5,8 @@
 </template>
 
 <script lang="ts" setup>
-import { defineProps, PropType, provide, ref } from "vue";
-import { createUUID } from "./Helper";
+import { defineProps, PropType, provide } from "vue";
+import createUUID, { type ToggleGroupContext } from "./Helper";
 
 const props = defineProps({
   accordion: { type: Boolean, default: true },
@@ -25,12 +25,24 @@ const props = defineProps({
   },
 });
 
-const toggleId = ref(createUUID());
-const data = props;
-Object.defineProperty(data, "uuid", {
-  value: toggleId.value,
-  writable: false,
-});
+const toggleId = createUUID();
+const registeredToggles = new Map<string, () => void>();
 
-provide("ShaplaTogglesProvider", data);
+const group: ToggleGroupContext = {
+  uuid: toggleId,
+  options: props,
+  register(id, close) {
+    registeredToggles.set(id, close);
+    return () => registeredToggles.delete(id);
+  },
+  toggle(id) {
+    if (!props.accordion) return;
+
+    registeredToggles.forEach((close, registeredId) => {
+      if (registeredId !== id) close();
+    });
+  },
+};
+
+provide("ShaplaTogglesProvider", group);
 </script>
